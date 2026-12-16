@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
  namespace 'com.heartbeat.jarvis'
  compileSdk 35
- defaultConfig { applicationId 'com.heartbeat.jarvis'; minSdk 26; targetSdk 34; versionCode 4; versionName '4.0'; ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' } }
+ defaultConfig { applicationId 'com.heartbeat.jarvis'; minSdk 26; targetSdk 34; versionCode 5; versionName '5.0'; ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' } }
  compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
 }
 dependencies {
