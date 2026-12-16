@@ -1,0 +1,3 @@
+plugins { id 'com.android.application' }
+android { namespace 'com.heartbeat.jarvis'; compileSdk 35
+ defaultConfig { applicationId 'com.heartbeat.jarvis'; minSdk 26; targetSdk 34; versionCode 3; versionName '3.0' } }
