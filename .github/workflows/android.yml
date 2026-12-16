@@ -26,5 +26,5 @@ jobs:
       - run: cp app/build/outputs/apk/debug/app-debug.apk Jarvis.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Jarvis-V4
+          name: Jarvis-V5
           path: Jarvis.apk
