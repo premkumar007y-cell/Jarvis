@@ -41,7 +41,7 @@ object LocalAi {
      if(engine==null){val candidate=Engine(EngineConfig(modelPath=file().absolutePath,backend=Backend.CPU(),maxNumTokens=2048,cacheDir=requireNotNull(app).cacheDir.absolutePath));try{candidate.initialize();engine=candidate}catch(e:Exception){candidate.close();throw e}}
      if(conversation==null||turns>=4){conversation?.close();conversation=engine!!.createConversation(ConversationConfig(systemInstruction=Contents.of("You are Jarvis, a helpful, safe and age-appropriate assistant. Give short useful answers in the user's language. Be honest about uncertainty. Do not claim to control the phone or have live internet access.")));turns=0}
      status="Generating on device"
-     val reply=conversation!!.sendMessage(question.take(1500),extraContext=mapOf("enable_thinking" to false)).text.trim()
+     val reply=conversation!!.sendMessage(question.take(1500),extraContext=mapOf("enable_thinking" to false)).toString().trim()
      turns++;status="Local AI ready"
      return if(reply.isEmpty()) "The local model returned no answer. Try a shorter question." else reply
    }catch(e:Exception){status="Local AI error: "+e.message;try{conversation?.close()}catch(_:Exception){};conversation=null;turns=0;throw e}
